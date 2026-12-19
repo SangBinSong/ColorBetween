@@ -1,0 +1,19 @@
+# Build products and downloaded dependencies
+/packages/
+*.exe
+*.dll
+*.zip
+*.log
+*.err
+*.pdb
+*.tmp
+.vs/
+# Research notes, raw input datasets and local snapshots
+/concepts_brief.md
+/research.md
+/source-*.txt
+/samples/
+/deutan-comparison.png
+/ui-preview/*.png
+!/ui-preview/layout.png
+/app/*.png
