@@ -17,3 +17,8 @@
 /ui-preview/*.png
 !/ui-preview/layout.png
 /app/*.png
+WinUI/bin/
+WinUI/obj/
+WinUI/out/
+WinUI/*.user
+WinUI/*.log

@@ -1,0 +1,48 @@
+<Window x:Class="ColorBetween.MainWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="색 사이">
+ <Window.SystemBackdrop><MicaBackdrop/></Window.SystemBackdrop>
+ <Grid x:Name="Root" RowDefinitions="48,*">
+  <Grid x:Name="TitleArea" Background="Transparent" Padding="18,0,145,0" ColumnDefinitions="Auto,*,Auto">
+   <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+    <Grid Width="24" Height="24">
+     <Ellipse Fill="#3657C9" Width="18" Height="18" HorizontalAlignment="Left"/>
+     <Ellipse Fill="#40BBD5" Width="18" Height="18" HorizontalAlignment="Right" Opacity=".8"/>
+    </Grid>
+    <TextBlock Text="색 사이" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"/>
+   </StackPanel>
+   <TextBlock Grid.Column="2" Text="Ctrl + Alt + F8    필터 전환" VerticalAlignment="Center" Style="{ThemeResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+  </Grid>
+  <NavigationView Grid.Row="1" x:Name="Nav" IsBackButtonVisible="Collapsed" IsSettingsVisible="False"
+     PaneDisplayMode="Auto" OpenPaneLength="202" CompactModeThresholdWidth="620" ExpandedModeThresholdWidth="1120">
+   <NavigationView.MenuItems>
+    <NavigationViewItem Content="화면 보정" Tag="0"><NavigationViewItem.Icon><FontIcon Glyph="&#xE7F4;"/></NavigationViewItem.Icon></NavigationViewItem>
+    <NavigationViewItem Content="검사와 비교" Tag="1"><NavigationViewItem.Icon><FontIcon Glyph="&#xE9D9;"/></NavigationViewItem.Icon></NavigationViewItem>
+    <NavigationViewItem Content="고급 설정" Tag="2"><NavigationViewItem.Icon><FontIcon Glyph="&#xE713;"/></NavigationViewItem.Icon></NavigationViewItem>
+   </NavigationView.MenuItems>
+   <NavigationView.FooterMenuItems>
+    <NavigationViewItem Content="사용 안내" Tag="3"><NavigationViewItem.Icon><FontIcon Glyph="&#xE897;"/></NavigationViewItem.Icon></NavigationViewItem>
+   </NavigationView.FooterMenuItems>
+   <Grid RowDefinitions="*,Auto">
+    <ScrollViewer x:Name="Scroll" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+     <StackPanel Spacing="16" Padding="26,22,26,26" MaxWidth="1250" HorizontalAlignment="Stretch">
+      <TextBlock x:Name="Heading" Text="화면 보정" Style="{ThemeResource TitleTextBlockStyle}"/>
+      <InfoBar x:Name="Notice" IsOpen="False" Severity="Informational"/>
+      <Grid x:Name="Body"/>
+     </StackPanel>
+    </ScrollViewer>
+    <Border Grid.Row="1" BorderThickness="0,1,0,0" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" Padding="22,16">
+     <Grid x:Name="Dock" ColumnDefinitions="*,Auto" ColumnSpacing="12" RowDefinitions="Auto,Auto">
+      <ComboBox x:Name="Monitor" HorizontalAlignment="Stretch" MaxWidth="420" AutomationProperties.Name="적용 모니터"/>
+      <StackPanel x:Name="Actions" Grid.Column="1" Orientation="Horizontal" Spacing="8">
+       <Button x:Name="StopButton" Content="해제"/>
+       <Button x:Name="PreviewButton" Content="10초 미리보기"/>
+       <Button x:Name="ApplyButton" Style="{ThemeResource AccentButtonStyle}" Content="저장하고 적용"/>
+      </StackPanel>
+     </Grid>
+    </Border>
+   </Grid>
+  </NavigationView>
+ </Grid>
+</Window>
